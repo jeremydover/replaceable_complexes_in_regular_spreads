@@ -13,3 +13,5 @@
 {"id":"bakerEbertMixedNestFlockReguli","description":"source-descriptions/bakerEbertMixedNestFlockReguli.md","implementation":"implementations/bakerEbertMixedNestFlockReguli.m"}
 {"id":"bakerEbertQNestPencilRegulus","description":"source-descriptions/bakerEbertQNestPencilRegulus.md","implementation":"implementations/bakerEbertQNestPencilRegulus.m"}
 {"id":"ebertQPlusOneNestFlockReguli","description":"source-descriptions/ebertQPlusOneNestFlockReguli.md","implementation":"implementations/ebertQPlusOneNestFlockReguli.m"}
+{"id":"tabs","description":"source-descriptions/tabs.md","implementation":"implementations/tabs.m"}
+{"id":"consonantSymmetricDifference","description":"source-descriptions/consonantSymmetricDifference.md","implementation":"implementations/consonantSymmetricDifference.m"}
