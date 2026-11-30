@@ -123,6 +123,13 @@ convertReguliSerializedToLambdaS:=function(phi,reguli);
 	return lambdaSSeq;
 end function;
 
+findPivot:=function(phi,points);
+	K:=Domain(phi);
+	ok:=Rep(Set(K) diff points);
+	f:=pmap<K->K|x:->ok*x/(x-ok)>;	/*Map sends ok to infinity, and infinity to ok*/
+	return f,ok;
+end function;
+
 pivotFromInfinity:=function(phi,finiteCircles,infinityCircles);
 	/*Map circles somewhere where infinity is not covered by the nest. Finite circles are given in lambda-S format. Infinite circles are the set of q field elements in the circle other than infinity.*/
 	
@@ -132,8 +139,7 @@ pivotFromInfinity:=function(phi,finiteCircles,infinityCircles);
 	
 	nestCircles:=[{x[1]+x[2]*y:y in K|y^(q+1) eq 1}:x in finiteCircles];
 	covered:=&join nestCircles join &join infinityCircles;
-	ok:=Rep(Set(K) diff covered);
-	f:=pmap<K->K|x:->ok*x/(x-ok)>;	/*Map sends ok to infinity, and infinity to ok*/
+	f,ok:=findPivot(phi,covered);
 	newCircles:=[{f(x):x in circ}:circ in nestCircles] cat [{f(x):x in circ} join {ok}:circ in infinityCircles];
 	nest:=[];
 	findLS:=AssociativeArray();
