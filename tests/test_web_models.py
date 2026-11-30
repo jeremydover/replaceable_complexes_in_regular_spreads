@@ -335,7 +335,7 @@ def run_case(root, case, magma_command):
     for line in output.splitlines():
         if line.startswith(RESULT_PREFIX):
             status = line[len(RESULT_PREFIX):].strip()
-    if status == "NO_RESULT" and returncode != 0:
+    if returncode != 0:
         status = "MAGMA_ERROR"
     return status, output, elapsed, returncode
 
