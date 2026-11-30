@@ -125,7 +125,7 @@ end function;
 
 findPivot:=function(phi,points);
 	K:=Domain(phi);
-	ok:=Rep(Set(K) diff points);
+	ok:=Rep(Set(K) diff (points join {K!0}));
 	f:=pmap<K->K|x:->ok*x/(x-ok)>;	/*Map sends ok to infinity, and infinity to ok*/
 	return f,ok;
 end function;

@@ -14,14 +14,14 @@ flockStitchedNestImplementation:=function(q,orbit_circles,flock_circles);
 	p:=PrimeDivisors(q)[1];
 	if exists{x:x in orbit_circles|x lt 0 or x ge p} then print "Every entry in orbit_circles must be in the prime field of GF(q)."; return 0; end if;
 	e:=Valuation(q,p);
-	if (#orbit_circles mod 4*e) ne 0 then print "The orbit_circles sequence must have length divisible by 4e, where q=p^e for prime p"; return 0; end if;
+	if (#orbit_circles mod (4*e)) ne 0 then print "The orbit_circles sequence must have length divisible by 4e, where q=p^e for prime p"; return 0; end if;
 	
 	lambdaSOrbitCircles:=convertReguliSerializedToLambdaS(phi,orbit_circles);
 	lambdaSNest:=[<x[1]*alpha^i,x[2]*alpha^i>:i in [0..(q-1) div 2],x in lambdaSOrbitCircles];
 	
 	if Type(flock_circles) ne SeqEnum then print "flock_circles must be a sequence."; return 0; end if;
 	if exists{x:x in flock_circles|x lt 0 or x ge p} then print "Every entry in flock_circles must be in the prime field of GF(q)."; return 0; end if;
-	if (#flock_circles mod 2*e) ne 0 then print "The flock_circles sequence must have length divisible by 2e, where q=p^e for prime p"; return 0; end if;
+	if (#flock_circles mod (2*e)) ne 0 then print "The flock_circles sequence must have length divisible by 2e, where q=p^e for prime p"; return 0; end if;
 	
 	if #flock_circles ne 0 then
 	  vectors:=Partition(flock_circles,2*e);

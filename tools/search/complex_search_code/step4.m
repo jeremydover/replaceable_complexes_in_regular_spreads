@@ -1,5 +1,5 @@
-load "library/Utils.m";
 load "tools/search/complex_search_code/step1.out";
+load "library/Utils.m";
 load "tools/search/complex_search_code/step3.out";
 load "library/group-action.m";
 SetAutoColumns(false);

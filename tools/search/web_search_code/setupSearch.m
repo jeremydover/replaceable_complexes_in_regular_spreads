@@ -46,7 +46,7 @@ convertStarters:=function(infile);
     for j in starters[i] do
 	  xint+:=2^(Position(circles,j)-1);
     end for;
-	PrintFile(outfile,Sprintf("%o",IntegerToString(xint,16)));
+	PrintFile(outfile,Sprintf("%o",IntegerToString(xint,16)):Overwrite:=(i eq 1));
   end for;
   return "Files written.";
 end function;

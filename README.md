@@ -9,7 +9,7 @@ Briefly though, we use the term "web" to denote either a single regulus or a con
 ## Scope
 
 Utilizing the Miquelian inversive plane M(q) as a model for the regular spread of PG(3,q), this dataset contains the following elements:
-  - q = 3, 4, 8: there are no non-trivial nests, so we provide a single circle, and all sets of pairwise disjoint circles
+  - q = 3, 4, 8: a single circle, and all sets of pairwise disjoint circles
   - q = 5, 7, 9 and 11: a single circle, all connected nests, and all replaceable complexes (sets of pairwise disjoint circles/nests)
 
 ## Repository Structure
@@ -123,7 +123,7 @@ We underwent several iterations of how we wished to define "replaceable" for a n
 
 ## Magma Implementations
 
-Implementation code was developed and tested on Magma V2.17-5. Yes, that's super old, but it should work on any more modern version. Each source exposes a function named `<sourceName>Implementation`, which can be used to instantiate the construction of a particular model, and returns the constructed nest (the bruenChainImplementation also returns the order of the inversive plane in which it sits as a second argument). Arguments to this function are formatted exactly as they are provided in the model record; note particularly the importance of double quotes around strings. It is possible for constructions to fail; we have attempted to create as many defensive checks to validate the mathematics as possible, and in those cases the Implementation functions will return 0s for all return values; otherwise they return a web/complex object as a set of <lambda,s> circles in Magma.
+Implementation code was developed and tested on Magma V2.17-5. Yes, that's super old, but it should work on any more modern version. Each source exposes a function named `<sourceName>Implementation`, which can be used to instantiate the construction of a particular model, and returns the constructed nest (the bruenChainImplementation also returns the order of the inversive plane in which it sits as a second return value). Arguments to this function are formatted exactly as they are provided in the model record; note particularly the importance of double quotes around strings. It is possible for constructions to fail; we have attempted to create as many defensive checks to validate the mathematics as possible, and in those cases the Implementation functions will return 0s for all return values; otherwise they return a web/complex object as a set of <lambda,s> circles in Magma.
 
 ## Code Execution
 All code is meant to be executed from the top-level directory of the dataset.
@@ -146,6 +146,7 @@ We used different search code to compile all of the data in this catalog. All of
 2. Web search: The core search to find all nests. The search begins in Magma: set the order q, load "tools/search/web_search_code/firstPhase.m", run the function initializeSearch("step1"), and then subsequent applications of extendSearch("step1","step2"), extendSearch("step2","step3"), etc. to increase the depth. Our search used depth 3 for q=5, depth 4 for q=7, and depth 5 for q=9,11. Finally load "tools/search/web_search_code/setupSearch.m", and run convertStarters("stepx") to create files required to compile and execute the C-based search. Back in the shell, compile and execute search.c, which runs the depth-first search to complete the starters. Back in Magma, ensure the order q is set again, and load "tools/search/web_search_code/isomorphRejection.m". This latter sorts the discovered nests up to isomorphism, and also performs the final metadata enrichment and formatting.
 3. Complex search: Once all nests of a given order have been found, this code finishes the complex search in four steps. Step 1 is a python script that extracts the replaceable nests of the correct order from the jsonl created by the web search into a Magma-readable format. Step 2 is a Magma module that determines the candidate circles disjoint from the set of points covered by each replaceable nest, and encodes these candidates in a Python-readable form. Step 3 is a Python script that utilizes OR Tools to perform the actual complex search, and step 4 is a Magma script that does isomorph rejection and final formatting.
 4. Stitched nest search: We've included the code we use to search for flock- and bundle-stitched nests. In Magma, load the appropriate "tools/search/stitching_search_code/setup_(bundle|flock)_stitched.m" to create the basic structures. Then run the search with python3 tools/search/stitching_search_code/stitch.py. Finally back in Magma, isomorph rejection and pretty printing the output can be done by loading the appropriate "tools/search/stitching_search_code/sort_(bundle|flock)_stitched.m".
+5. Symmetric difference searches: We've included the code we used to find a selected set of consonant symmetric difference relationships. One can load the code in Magma from tools/search/consonant_search_code/symmetric_difference_search.m. Then execute out:=sdSearch(7), for example. This code works perfectly fine on other source nests, if you wish to edit the source hashes within the code.
 
 ## References
 

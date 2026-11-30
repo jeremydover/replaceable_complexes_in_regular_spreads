@@ -20,8 +20,10 @@ mu
 ==
 Type: Sequence of integers
 Description: The vector representation over the prime field of an element of GF(q^2). This field element defines a circle from the bundle of q+1 circles that contains both 0 and infinity. In order for this construction to work, this circle must be disjoint from the circle:
+```
 [1  1]
 [b -1]
+```
 which defines the base circle of the nest; this condition is checked as part of the construction.
 
 ### Example

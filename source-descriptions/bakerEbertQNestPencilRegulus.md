@@ -18,7 +18,7 @@ Description: The vector representation over the prime field of an element of GF(
 
 ### Example
 ```json
-{"q":5,"a":[2]}
+{"q":5,"a":[1]}
 ```
 
 ## Implementation
